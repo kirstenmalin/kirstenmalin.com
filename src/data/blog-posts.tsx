@@ -152,7 +152,10 @@ const blogPosts: BlogPosts = [
         />
       </div>
       <p>
-        As you can see, writing good alt text is very situational.
+        As you can see, writing good alt text is very situational. It takes good judgement to
+        determine what is actually needed for a particular image depending on its use case. We
+        need to keep in mind that alt text is user-facing content and look at the page from the
+        perspective of someone who, in effect, has images turned off.
       </p>
     </>),
   },
