@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import type { PostContent, PostObject } from '#types/blog-posts.types';
 import { componentMap } from '#utils/component-map';
 import type { PostProps } from '#components/post/post.types';
@@ -31,7 +31,7 @@ function transformContent(content: PostObject['content']): ReactNode {
 
 function transformContentItem(item: string | PostContent): ReactNode {
   if (typeof item === 'string') {
-    return item;
+    return <Fragment key={item}>{item}</Fragment>;
   }
   if (
     typeof item === 'object' &&
@@ -42,8 +42,8 @@ function transformContentItem(item: string | PostContent): ReactNode {
     const { children: childrenProp, ...props } = item.props || {};
     const children = childrenProp ? transformContentItem(childrenProp) : undefined;
     return Component ?
-      <Component {...props}>{children}</Component> :
-      <>{children}</>;
+      <Component key={JSON.stringify(childrenProp)} {...props}>{children}</Component> :
+      <Fragment key={JSON.stringify(childrenProp)}>{children}</Fragment>;
   }
 
 }
