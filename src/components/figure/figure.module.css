@@ -1,0 +1,33 @@
+.figure {
+  flex: 0 1 40%;
+  margin: 0 0 1em;
+  max-width: 100%;
+}
+
+@media (width >= 750px) {
+  .floatStart {
+    float: inline-start;
+    margin-inline-end: 2em;
+    max-width: 50%;
+  }
+
+  .floatEnd {
+    float: inline-end;
+    margin-inline-start: 2em;
+    max-width: 50%;
+  }
+}
+
+.image {
+  display: block;
+  margin: 0 auto;
+  max-height: 50svh;
+  max-width: 100%;
+}
+
+.caption {
+  font-size: 0.9em;
+  font-style: italic;
+  margin: 0.5em auto;
+  text-align: center;
+}
