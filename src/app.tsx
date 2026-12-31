@@ -3,7 +3,7 @@ import Header from '#components/header';
 import Home from '#pages/home';
 import Projects from '#pages/projects';
 import { type AppProps } from './app.types';
-import './app.css';
+import './app.module.css';
 import SkipLink from '#components/skip-link';
 
 function App({ children, path }: AppProps) {
