@@ -12,6 +12,7 @@ export type PostObject = {
   slug: string;
   title: string;
   content: string | PostContent[];
+  tags: string[];
 };
 
 export type PostArray = [
