@@ -1,4 +1,5 @@
 import Code from '#components/code';
+import Figure from '#components/figure';
 import Header from '#components/header';
 import Link from '#components/link';
 import Main from '#components/main';
@@ -12,6 +13,7 @@ import SubHeading from '#components/sub-heading';
 
 export const componentMap = {
   Code,
+  Figure,
   Header,
   Link,
   Main,
@@ -23,7 +25,11 @@ export const componentMap = {
   SkipLink,
   SubHeading,
   a: 'a',
+  blockquote: 'blockquote',
   br: 'br',
+  div: 'div',
   img: 'img',
+  li: 'li',
+  ol: 'ol',
   p: 'p',
 } as const;

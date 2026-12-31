@@ -1,18 +1,17 @@
 export type PostContent = {
   component: string;
+  children?: PostContent | PostContent[];
   props: {
     [key: string]: string;
-  } & {
-    children?: string | PostContent;
   }
-};
+} | string;
 
 export type PostObject = {
   post_id: number;
   date: any;
   slug: string;
   title: string;
-  content: string | (string | PostContent)[];
+  content: string | PostContent[];
 };
 
 export type PostArray = [

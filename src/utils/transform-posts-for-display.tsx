@@ -29,9 +29,9 @@ function transformContent(content: PostObject['content']): ReactNode {
   return content.map(transformContentItem);
 }
 
-function transformContentItem(item: string | PostContent): ReactNode {
+function transformContentItem(item: PostContent): ReactNode {
   if (typeof item === 'string') {
-    return <Fragment key={item}>{item}</Fragment>;
+    return <p key={item}>{item}</p>;
   }
   if (
     typeof item === 'object' &&
@@ -39,11 +39,20 @@ function transformContentItem(item: string | PostContent): ReactNode {
       typeof item.component === 'string'
   ) {
     const Component = componentMap[item.component as keyof typeof componentMap];
-    const { children: childrenProp, ...props } = item.props || {};
-    const children = childrenProp ? transformContentItem(childrenProp) : undefined;
+    let children;
+    if (!item.children) {
+      children = undefined;
+    } else if (typeof item.children === 'string') {
+      children = item.children;
+    } else if (Array.isArray(item.children)) {
+      children = item.children.map((child) => (
+        typeof child === 'string' ? child : transformContentItem(child)
+      ));
+    } else {
+      children = transformContentItem(item.children);
+    }
     return Component ?
-      <Component key={JSON.stringify(childrenProp)} {...props}>{children}</Component> :
-      <Fragment key={JSON.stringify(childrenProp)}>{children}</Fragment>;
+      <Component key={JSON.stringify(item)} {...item.props}>{children}</Component> :
+      <Fragment key={JSON.stringify(item)}>{children}</Fragment>;
   }
-
 }
