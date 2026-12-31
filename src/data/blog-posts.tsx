@@ -13,7 +13,7 @@ const blogPosts: BlogPosts = [
   // },
   {
     date: '2026-11-23',
-    title: '',
+    title: 'Alt text versus good alt text',
     tags: ['accessibility', 'user experience'],
     content: (<>
       <p>

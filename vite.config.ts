@@ -6,6 +6,7 @@ import { pluginSsrDevFoucFix } from './ssr-dev-fouc-fix.ts';
 export default defineConfig(({ isSsrBuild }) => ({
   build: {
     copyPublicDir: !isSsrBuild,
+    cssCodeSplit: true,
   },
   plugins: [
     react({ compiler: true }),
@@ -17,6 +18,8 @@ export default defineConfig(({ isSsrBuild }) => ({
       '#data': path.resolve(import.meta.dirname, './src/data'),
       '#pages': path.resolve(import.meta.dirname, './src/pages'),
       '#public': path.resolve(import.meta.dirname, './public'),
+      '#server': path.resolve(import.meta.dirname, './src/server'),
+      '#types': path.resolve(import.meta.dirname, './src/types'),
       '#utils': path.resolve(import.meta.dirname, './src/utils'),
     },
   },

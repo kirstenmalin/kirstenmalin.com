@@ -22,6 +22,8 @@
       "#data/*": ["./src/data/*"],
       "#pages/*": ["./src/pages/*"],
       "#public/*": ["./public/*"],
+      "#server/*": ["./src/server/*"],
+      "#types/*": ["./src/types/*"],
       "#utils/*": ["./src/utils/*"]
     }
   }
