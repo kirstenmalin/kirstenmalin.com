@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react';
 import Code from '#components/code';
 import Figure from '#components/figure';
 import Header from '#components/header';
@@ -32,4 +33,4 @@ export const componentMap = {
   li: 'li',
   ol: 'ol',
   p: 'p',
-} as const;
+} as Record<string, ComponentType<any> | string>;

@@ -38,7 +38,8 @@ function transformContentItem(item: PostContent): ReactNode {
       'component' in item &&
       typeof item.component === 'string'
   ) {
-    const Component = componentMap[item.component as keyof typeof componentMap];
+    const Component =
+      componentMap[item.component as keyof typeof componentMap];
     let children;
     if (!item.children) {
       children = undefined;
